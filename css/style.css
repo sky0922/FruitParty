@@ -1,0 +1,496 @@
+* {
+    box-sizing: border-box;
+    user-select: none
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(#88dff9, #dcfbff 65%, #abdf70 65%);
+    color: #583525;
+    font: bold 17px "Microsoft JhengHei", sans-serif;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    overflow-x: hidden
+}
+
+body:before,
+body:after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse 55% 45% at 15% 86%, #c1ed7e 99%, transparent), radial-gradient(ellipse 57% 52% at 96% 90%, #97db77 99%, transparent), radial-gradient(ellipse 13% 5% at 10% 19%, white 99%, transparent), radial-gradient(circle at 9% 16%, white 5%, transparent 5.2%), radial-gradient(ellipse 15% 6% at 93% 27%, white 99%, transparent), radial-gradient(circle at 95% 22%, white 6%, transparent 6.2%)
+}
+
+body:after {
+    top: 75%;
+    background: radial-gradient(circle, #fff6be 3px, transparent 4px) 0 0/81px 73px, radial-gradient(ellipse, #83cb62 5px, transparent 6px) 20px 32px/81px 73px
+}
+
+main {
+    width: min(940px, 96vw);
+    padding: 10px 0 18px
+}
+
+header,
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px
+}
+
+header {
+    margin: 0 4px 18px
+}
+
+h1 {
+    margin: 0;
+    color: #ff574e;
+    font-size: clamp(27px, 5vw, 50px);
+    letter-spacing: 2px;
+    -webkit-text-stroke: 8px white;
+    paint-order: stroke;
+    filter: drop-shadow(0 4px #ac5c37);
+    transform: rotate(-3deg)
+}
+
+h1 span {
+    color: #ff9b19
+}
+
+button,
+select,
+.pill {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    border: 3px solid #703e28;
+    background: #fff9df;
+    border-radius: 22px;
+    padding: 9px 16px;
+    box-shadow: 0 4px #703e28;
+    touch-action: manipulation
+}
+
+button:hover {
+    filter: brightness(1.04);
+    transform: translateY(-2px)
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: none
+}
+
+.pill {
+    cursor: default;
+    background: #fff4bb
+}
+
+.coin {
+    color: #ef9000;
+    text-shadow: 0 1px #934a15
+}
+
+.panel {
+    background: #fff9e7;
+    border: 4px solid white;
+    border-radius: 32px;
+    box-shadow: 0 7px #dec287, 0 12px 26px #46683b33;
+    padding: 20px
+}
+
+#menu {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 20px
+}
+
+h2,
+p {
+    margin: 0 0 12px
+}
+
+#grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px
+}
+
+.card {
+    display: grid;
+    justify-items: center;
+    padding: 6px 0;
+    background: white;
+    border: 3px solid #efdcbc;
+    box-shadow: 0 3px #efdcbc;
+    border-radius: 20px;
+    font-size: 15px
+}
+
+.card.selected {
+    background: #fff2a8;
+    border-color: #ff9124;
+    box-shadow: 0 3px #e77220
+}
+
+.card canvas {
+    width: min(11vh, 100%, 112px);
+    height: auto
+}
+
+.stars {
+    color: #ffa411;
+    letter-spacing: 2px;
+    text-shadow: 0 1px #b36c17
+}
+
+.action {
+    background: #ff624e;
+    color: white;
+    text-shadow: 0 2px #b43521;
+    font-size: 22px;
+    padding: 12px;
+    width: 100%
+}
+
+.shop {
+    background: #ffe075
+}
+
+#detail {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(#fffbe4, #ffefbe)
+}
+
+#hero {
+    width: min(100%, 28vh, 245px);
+    background: radial-gradient(circle, #fff 65%, transparent 66%);
+    animation: bob 3s ease-in-out infinite
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(-5px) rotate(3deg)
+    }
+}
+
+small {
+    font-size: 14px
+}
+
+#detail h2 {
+    margin: 0
+}
+
+button:disabled {
+    filter: grayscale(.7);
+    cursor: default
+}
+
+[hidden] {
+    display: none !important
+}
+
+#game {
+    width: min(96vw, calc((100dvh - 245px)*1.8), 1060px);
+    min-width: min(96vw, 480px);
+    margin: auto
+}
+
+main:has(#game:not([hidden])) {
+    width: auto
+}
+
+#field {
+    width: 100%;
+    display: block;
+    border-radius: 24px;
+    border: 5px solid white;
+    box-shadow: 0 5px #64974c;
+    background: #ebffc6
+}
+
+#hud {
+    margin-bottom: 10px
+}
+
+progress {
+    width: 100%;
+    min-width: 30px;
+    accent-color: #ff764e;
+    height: 24px
+}
+
+#hud b {
+    white-space: nowrap;
+    font-size: 22px
+}
+
+#hud button {
+    white-space: nowrap
+}
+
+#pad {
+    width: 136px;
+    height: 136px;
+    position: relative;
+    border: 4px solid white;
+    border-radius: 50%;
+    background: #33685688;
+    box-shadow: inset 0 4px 9px #254b4277;
+    touch-action: none;
+    cursor: grab;
+    display: grid;
+    place-items: center;
+    color: white;
+    flex: none
+}
+
+#stick {
+    position: absolute;
+    background: radial-gradient(circle at 40% 25%, #ffad7d, #ff5845 60%);
+    border: 4px solid white;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    box-shadow: 0 5px #ae4530;
+    pointer-events: none
+}
+
+#controls {
+    margin-top: 10px;
+    justify-content: center;
+    gap: 24px
+}
+
+#tips {
+    background: #ffffffe6;
+    padding: 11px 18px;
+    border-radius: 18px;
+    line-height: 1.7
+}
+
+dialog {
+    color: inherit;
+    text-align: center;
+    width: min(380px, 94vw)
+}
+
+dialog::backdrop {
+    background: #183d4777;
+    backdrop-filter: blur(4px)
+}
+
+dialog button {
+    margin: 7px 0;
+    width: 100%
+}
+
+#note {
+    text-align: center;
+    background: white
+}
+
+@media(max-width:680px) {
+    #menu {
+        grid-template-columns: 1fr;
+        gap: 14px
+    }
+
+    .panel {
+        padding: 12px
+    }
+
+    .card canvas {
+        width: min(18vw, 10vh)
+    }
+
+    #detail {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 5px
+    }
+
+    #hero {
+        grid-row: 1/5;
+        width: 26vw
+    }
+
+    #detail h2 {
+        font-size: 19px
+    }
+
+    .action {
+        font-size: 18px;
+        padding: 8px
+    }
+
+    .row,
+    header {
+        gap: 6px
+    }
+
+    button,
+    select,
+    .pill {
+        padding: 7px 10px;
+        font-size: 15px
+    }
+
+    #controls {
+        flex-direction: column;
+        gap: 8px
+    }
+
+    #tips {
+        font-size: 14px
+    }
+
+    #grid {
+        gap: 7px
+    }
+
+    #hud b {
+        font-size: 17px
+    }
+}
+
+.gold {
+    width: 1.38em;
+    height: 1.38em;
+    vertical-align: middle;
+    position: relative;
+    bottom: .08em
+}
+
+/* 保留重設按鈕的位置，切換商店時不改變頁面高度。 */
+#restartSave[hidden] {
+    display: inline-block !important;
+    visibility: hidden;
+}
+#toggle { min-width: 7em; }
+#desc { min-height: 2.6em; line-height: 1.3; display: grid; align-items: center; }
+#desc.warning { color: #ac301c; background: #fff; border-radius: 12px; padding-inline: 8px; }
+#go { line-height: 1.6; }
+#go.shortfall {
+    filter: none;
+    background: #af6857
+}
+
+header {
+    flex-wrap: wrap
+}
+
+header .row {
+    margin-left: auto
+}
+
+#language {
+    background: #e1f8ff;
+    padding-inline: 12px
+}
+
+.card {
+    font-size: clamp(12px, 2.7vw, 15px);
+    min-width: 0
+}
+
+@media(max-width:680px) {
+    header {
+        justify-content: center;
+        gap: 12px
+    }
+
+    header .row {
+        margin: auto
+    }
+
+    #tips {
+        text-align: center
+    }
+
+    #grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+
+    .card span span {
+        display: block
+    }
+
+    #detail #hero {
+        grid-column: 1
+    }
+
+    #detail #go {
+        grid-column: 2
+    }
+}
+
+#restartSave {
+    margin-top: 18px;
+    font-size: 14px
+}
+
+#safe {
+    color: #127448
+}
+
+#danger {
+    color: #c42e23
+}
+
+#pad span:nth-child(1) {
+    position: absolute;
+    top: 4px
+}
+
+#pad span:nth-child(2) {
+    position: absolute;
+    bottom: 4px
+}
+
+#pad span:nth-child(3) {
+    position: absolute;
+    left: 5px
+}
+
+#pad span:nth-child(4) {
+    position: absolute;
+    right: 5px
+}
+
+#language {
+    max-width: 150px
+}
+
+@media(max-width:420px) {
+    #language {
+        max-width: 110px;
+        padding-inline: 5px
+    }
+}
+/* 手機直向縮小卡片留白，保留底部按鈕的操作空間。 */
+@media (max-width: 680px) {
+    .card canvas { width: min(18vw, 8.5vh); }
+    .card { padding-block: 3px; }
+    #restartSave { margin-top: 12px; }
+    #toggle { min-width: 5.8em; }
+    #desc { min-height: 2.6em; }
+    #title { font-size: 20px; }
+}
+#toggle:hover, #toggle:active { transform: none; }
+@media (max-width: 680px) and (max-height: 810px) {
+    main { padding-block: 6px 10px; }
+    .card canvas { width: min(18vw, 7.6vh); }
+    .card { font-size: 13px; }
+    #menu { gap: 10px; }
+    header { margin-bottom: 10px; }
+}

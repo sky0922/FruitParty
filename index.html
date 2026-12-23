@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>水果串串串</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+    <div id="note" role="alert"></div>
+    <section id="home">
+        <header>
+            <h1></h1>
+            <div class="row">
+                <select id="language"></select>
+                <div class="pill"><img class="gold" src="images/coin.svg" alt=""> <b id="money"></b></div>
+                <button class="shop" id="toggle"></button>
+            </div>
+        </header>
+        <div id="menu">
+            <div class="panel">
+                <h2 id="title"></h2>
+                <div id="grid"></div>
+            </div>
+            <div class="panel" id="detail">
+                <canvas width="320" height="320" id="hero"></canvas>
+                <div id="level" class="stars"></div>
+                <h2 id="name"></h2>
+                <small id="desc" role="status"></small>
+                <button class="action" id="go" disabled></button>
+            </div>
+        </div>
+        <button id="restartSave" hidden></button>
+    </section>
+    <section hidden id="game">
+        <div class="row" id="hud">
+            <b id="score"></b>
+            <progress id="bar"></progress>
+            <b>🏆 <span id="target"></span></b>
+            <button id="pause"></button>
+        </div>
+        <canvas width="1800" height="1000" id="field"></canvas>
+        <div id="controls" class="row">
+            <div id="tips">
+                <b id="safe"></b>　<span id="equal"></span>　<b id="danger"></b><br>
+                <span id="instructions"></span>
+            </div>
+            <div id="pad">
+                <span>▲</span><span>▼</span><span>◀</span><span>▶</span>
+                <div id="stick"></div>
+            </div>
+        </div>
+    </section>
+    <dialog class="panel" id="modal">
+        <h2 id="result"></h2>
+        <p id="stats"></p>
+        <button class="action" id="again"></button>
+        <button id="back"></button>
+    </dialog>
+</main>
+<!-- 使用一般 script，讓本機雙擊開啟也能依序載入。 -->
+<script src="settings.js"></script>
+<script src="languages.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/save.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/game.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
