@@ -74,9 +74,9 @@ function draw() {
     circle(x, y, radius + 5, shield > 0 ? '#46bdff' : '#6445cb');
     circle(x, y, radius + 1, 'white');
     fruit(data.pick, x, y, leaderSize(), l)
-    if (l === 2)
+    if (l >= 2)
         for (let i = 0; i < 4; i++) {
-            c.fillStyle = '#ffac00';
+            c.fillStyle = l === 3 ? '#008ba8' : l === 4 ? '#c33be4' : '#ffac00';
             c.font = '20px Arial';
             c.fillText('✦', x + (radius + 6) * Math.sin(time * 2 + i * 1.57), y + (radius + 6) * Math.cos(time * 2 + i * 1.57))
         }

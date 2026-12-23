@@ -50,6 +50,6 @@ function initLanguages() {
         locale = select.value
         applyLanguage()
         try { localStorage.setItem('fruitLanguage', locale) } catch { warn() }
-        if (sprites.length === 27) menu()
+        if (sprites.length === sizes.length * 9) menu()
     }
 }

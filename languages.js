@@ -1,5 +1,5 @@
 // 新增語言：複製整段 "en"（含大括號），用逗號隔開，改代碼、label 與翻譯。
-// 保留 {goal} 等變數。outfits 每列依原本水果順序填寫 9 個名字，分別代表一至三星。
+// 保留 {goal} 等變數。outfits 每列依原本水果順序填寫 9 個名字，分別代表一至五星。
 const languages = {
     "zh-Hant": {
         "label": "中文",
@@ -54,6 +54,28 @@ const languages = {
                 "傳說忍者",
                 "黃金聖騎士",
                 "彩虹大天使"
+            ],
+            [
+                "珍珠船長",
+                "珊瑚王子",
+                "衝浪高手",
+                "水母公主",
+                "章魚法師",
+                "海龜守衛",
+                "鯊魚小隊長",
+                "海洋之王",
+                "珍珠美人魚"
+            ],
+            [
+                "紅寶石龍皇",
+                "烈焰鳳凰",
+                "閃電吉他手",
+                "鑽石蝶后",
+                "銀河大魔導",
+                "翡翠鹿神",
+                "烈日武士",
+                "星翼機甲",
+                "彩虹熾天使"
             ]
         ],
         "confirmReset": "確定要重設《水果串串串》的進度嗎？所有水果會回到一星，金幣會歸零。此操作無法復原。",
@@ -65,7 +87,7 @@ const languages = {
         "preview": "升級預覽  ",
         "complete": "已經收集全部造型！",
         "cosmetic": "造型升級，能力不變",
-        "maxLevel": "已達三星",
+        "maxLevel": "已達五星",
         "upgrade": "　升級造型",
         "play": "▶ 開始遊戲",
         "paused": "休息一下",
@@ -127,6 +149,28 @@ const languages = {
                 "Master Ninja",
                 "Golden Knight",
                 "Rainbow Angel"
+            ],
+            [
+                "Pearl Captain",
+                "Coral Prince",
+                "Surf Champion",
+                "Jellyfish Princess",
+                "Octopus Mage",
+                "Turtle Guard",
+                "Shark Captain",
+                "Ocean King",
+                "Pearl Mermaid"
+            ],
+            [
+                "Ruby Dragon King",
+                "Fire Phoenix",
+                "Lightning Guitarist",
+                "Diamond Butterfly",
+                "Galaxy Mage",
+                "Jade Stag",
+                "Sun Samurai",
+                "Starwing Knight",
+                "Rainbow Seraph"
             ]
         ],
         "confirmReset": "Reset Fruit Parade? All fruit will return to one star and you will lose all coins. This cannot be undone.",

@@ -7,6 +7,11 @@ $('restartSave').onclick = () => {
     menu()
 }
 
+// 以二星價格為基準，每升一星，下一次費用翻倍。
+function upgradeCost(tier) {
+    return cfg.二星費用 * 2 ** tier
+}
+
 let warningTimer
 
 // 短暫顯示差額，沿用原說明區以免影響版面。
@@ -32,8 +37,8 @@ function menu() {
     $('grid').replaceChildren()
     let p = data.pick,
         l = data.levels[p],
-        cost = l ? cfg.三星費用 : cfg.二星費用,
-        preview = shop && l < 2 ? l + 1 : l
+        cost = upgradeCost(l),
+        preview = shop && l < maxTier ? l + 1 : l
     t('outfits')[0].forEach((n, i) => {
         let b = document.createElement('button');
         b.className = 'card' + (i === p ? ' selected' : '');
@@ -49,14 +54,14 @@ function menu() {
     portrait($('hero'), p, preview);
     $('level').textContent = (preview !== l ? t('preview') : '') + '★'.repeat(preview + 1);
     $('name').textContent = t('outfits')[preview][p]
-    $('desc').textContent = shop ? (l === 2 ? t('complete') : data.coins < cost ? t('needed', {
+    $('desc').textContent = shop ? (l === maxTier ? t('complete') : data.coins < cost ? t('needed', {
         amount: cost - data.coins
     }) : t('cosmetic')) : t('goal', {
         goal: cfg.通關分數
     })
-    $('go').disabled = shop && l === 2
-    $('go').classList.toggle('shortfall', shop && l < 2 && data.coins < cost)
-    $('go').innerHTML = shop ? (l === 2 ? t('maxLevel') : '' + coinIcon + ' ' + cost + t('upgrade')) : t('play')
+    $('go').disabled = shop && l === maxTier
+    $('go').classList.toggle('shortfall', shop && l < maxTier && data.coins < cost)
+    $('go').innerHTML = shop ? (l === maxTier ? t('maxLevel') : '' + coinIcon + ' ' + cost + t('upgrade')) : t('play')
 }
 $('toggle').onclick = () => {
     shop = !shop;
@@ -66,11 +71,11 @@ $('toggle').onclick = () => {
 $('go').onclick = () => {
     if (!shop) return start();
     let l = data.levels[data.pick],
-        cost = l ? cfg.三星費用 : cfg.二星費用;
-    if (l >= 2) return
+        cost = upgradeCost(l);
+    if (l >= maxTier) return
     if (data.coins < cost) return showShortfall(cost - data.coins)
 
-    // 留在目前角色的商店，顯示下一星預覽或已擁有的三星造型。
+    // 留在目前角色的商店，顯示下一星預覽或已擁有的滿星造型。
     data.coins -= cost
     data.levels[data.pick]++
     save()

@@ -494,3 +494,5 @@ header .row {
     #menu { gap: 10px; }
     header { margin-bottom: 10px; }
 }
+/* 星星獨立一行，避免五星擠到英文水果名稱。 */
+.card .stars { display: block; text-align: center; line-height: 1.1; }
